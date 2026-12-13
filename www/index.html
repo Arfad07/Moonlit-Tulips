@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Moonlit Tulips & Little Joys 🌙🌷</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            night: {
+              950: '#0b1021',
+              900: '#131b36',
+              800: '#1d284d',
+            },
+            sunset: {
+              amber: '#ffb36b',
+              rose: '#ff7e8b',
+              peach: '#ffd6b0',
+              gold: '#ffe29a',
+            },
+            tulip: {
+              pink: '#ff8fab',
+              coral: '#fb6f92',
+              leaf: '#52b788',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base App Styling & Romantic Sunset-to-Moonlight Atmosphere */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: #080c1a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #f8fafc;
+    }
+
+    /* Animated Sunset-to-Moonlight Sky Gradient */
+    .sky-backdrop {
+      background: linear-gradient(
+        180deg,
+        #0b1021 0%,
+        #161f3d 32%,
+        #2b2548 58%,
+        #5c3354 78%,
+        #a84c65 91%,
+        #e07a5f 100%
+      );
+      transition: background 1.2s ease;
+    }
+
+    .sky-backdrop.sunset-mode {
+      background: linear-gradient(
+        180deg,
+        #1a1d3a 0%,
+        #3b2854 28%,
+        #7c395c 54%,
+        #c85a64 76%,
+        #f28c68 90%,
+        #ffbe76 100%
+      );
+    }
+
+    /* Soft Glassmorphism Cards */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 32px rgba(7, 10, 24, 0.35);
+    }
+
+    .glass-card-warm {
+      background: linear-gradient(135deg, rgba(255, 179, 107, 0.14), rgba(255, 126, 139, 0.09));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 214, 176, 0.24);
+      box-shadow: 0 8px 32px rgba(7, 10, 24, 0.32);
+    }
+
+    /* Twinkling Stars */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.95; transform: scale(1.15); }
+    }
+
+    .star {
+      position: absolute;
+      background: #fff9e6;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: twinkle var(--dur, 4s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Floating Tulip Petals */
+    @keyframes floatPetal {
+      0% {
+        transform: translateY(-30px) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(105vh) translateX(35px) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      pointer-events: none;
+      animation: floatPetal var(--fall-dur, 12s) linear infinite;
+      animation-delay: var(--fall-delay, 0s);
+    }
+
+    /* Subtle Moon Glow */
+    .moon-orb {
+      background: radial-gradient(circle at 35% 35%, #fffdf5 0%, #ffe8b3 55%, rgba(255, 214, 140, 0.15) 100%);
+      box-shadow: 0 0 35px rgba(255, 232, 179, 0.55), 0 0 70px rgba(255, 190, 118, 0.25);
+    }
+
+    .moon-orb.sun-orb {
+      background: radial-gradient(circle at 40% 40%, #fff9db 0%, #ffbe55 58%, rgba(255, 126, 107, 0.25) 100%);
+      box-shadow: 0 0 45px rgba(255, 190, 85, 0.75), 0 0 90px rgba(255, 126, 107, 0.45);
+    }
+
+    /* Gentle Horizon Beach Wave & Tulip Silhouette */
+    @keyframes shoreWave {
+      0%, 100% { transform: translateX(0px) scaleY(1); }
+      50% { transform: translateX(-14px) scaleY(1.08); }
+    }
+    .shore-wave {
+      animation: shoreWave 6.5s ease-in-out infinite;
+    }
+
+    /* Spotify Equalizer Bars Animation */
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+    .eq-bar {
+      width: 3px;
+      background: #1ed760;
+      border-radius: 999px;
+      animation: eqBounce 0.8s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+
+    /* Smooth Custom Scrollbar inside App Container */
+    .scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scroll-area::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 9999px;
+    }
+
+    /* Polaroid Frame Styling */
+    .polaroid-paper {
+      background: #fffdf9;
+      color: #23202a;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+      transition: transform 0.25s ease;
+    }
+    .polaroid-paper:active {
+      transform: scale(0.98);
+    }
+
+    /* Jar Glow & Shake Animation */
+    @keyframes jarWiggle {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-5deg) scale(1.03); }
+      40% { transform: rotate(5deg) scale(1.04); }
+      60% { transform: rotate(-3deg) scale(1.02); }
+      80% { transform: rotate(3deg) scale(1.01); }
+    }
+    .jar-wiggle {
+      animation: jarWiggle 0.55s ease-in-out;
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-soft {
+      animation: floatSoft 3.6s ease-in-out infinite;
+    }
+
+    /* Tulip Sway in Garden */
+    @keyframes tulipSway {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+    .tulip-sway {
+      transform-origin: bottom center;
+      animation: tulipSway var(--sway-dur, 3.2s) ease-in-out infinite;
+    }
+
+    /* Tab Transition */
+    .tab-panel {
+      display: none;
+      animation: fadeSlideUp 0.28s ease-out;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Range Input */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.2);
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffd6b0;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 214, 176, 0.8);
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center bg-[#060914]">
+
+  <!-- Main Mobile-First App Shell -->
+  <div id="appShell" class="sky-backdrop relative w-full h-full max-w-md mx-auto flex flex-col overflow-hidden sm:h-[94vh] sm:max-h-[860px] sm:rounded-[34px] sm:border sm:border-white/15 sm:shadow-[0_24px_80px_rgba(0,0,0,0.8)]">
+
+    <!-- Ambient Stars & Floating Tulip Petals Layer -->
+    <div id="ambientSky" class="absolute inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+    <!-- Subtle Moon & Horizon Glow -->
+    <div id="moonOrb" class="moon-orb absolute top-6 right-7 w-12 h-12 rounded-full pointer-events-none z-0 transition-all duration-1000"></div>
+
+    <!-- Subtle Beach Tide & Tulip Horizon Silhouette -->
+    <div class="absolute inset-x-0 bottom-14 h-20 pointer-events-none z-0 overflow-hidden opacity-45">
+      <div id="horizonWater" class="shore-wave absolute bottom-2 -left-6 -right-6 h-10 rounded-t-[100%] bg-gradient-to-t from-amber-300/20 to-transparent transition-colors duration-1000"></div>
+      <div class="absolute bottom-0 inset-x-0 flex items-end justify-between px-4 text-xs opacity-65">
+        <span>🌷</span><span>🌿</span><span>🌷</span><span>🐚</span><span>🌷</span><span>🌷</span>
+      </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-2">
+      <div class="glass-card px-4 py-2.5 rounded-full text-xs font-medium text-amber-100 shadow-lg flex items-center gap-2 border border-amber-200/30 whitespace-nowrap">
+        <span id="toastIcon">✨</span>
+        <span id="toastText">Saved to your memories</span>
+      </div>
+    </div>
+
+    <!-- Top Header Bar -->
+    <header class="relative z-10 px-5 pt-4 pb-2 flex items-center justify-between shrink-0">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs uppercase tracking-[0.2em] text-amber-200/80 font-semibold">For Her Little World</span>
+          <span class="text-xs">🤍</span>
+        </div>
+        <h1 id="headerTitle" class="font-serif text-xl font-semibold text-white tracking-tight">Moonlit Tulips & Joys</h1>
+      </div>
+
+      <!-- Sky Mood Toggle (Golden Hour Sunset <-> Moonlit Night) -->
+      <button id="skyToggleBtn" onclick="toggleSkyMood()" class="glass-card px-3.5 py-1.5 rounded-full text-xs font-semibold text-amber-100 flex items-center gap-1.5 border border-amber-200/30 shadow-md active:scale-95 transition" title="Switch between Golden Sunset and Moonlit Night">
+        <span id="skyToggleIcon">🌙</span>
+        <span id="skyToggleLabel">Moonlit Night</span>
+      </button>
+    </header>
+
+    <!-- =========================================================
+         TAB 1: HER VIBE (Home Showcase of Her Favorite Things)
+         ========================================================= -->
+    <main id="tab-vibe" class="tab-panel active relative z-10 flex-1 flex-col overflow-y-auto scroll-area px-5 pb-24 pt-2 space-y-4">
+
+      <!-- Quick Sky Mood Switcher Pill Banner -->
+      <div class="glass-card rounded-2xl p-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 pl-2">
+          <span id="moodBannerIcon" class="text-base">🌙</span>
+          <div>
+            <p id="moodBannerTitle" class="text-[11px] font-semibold text-white">Moonlit Night & Silver Tide</p>
+            <p id="moodBannerSub" class="text-[10px] text-slate-300/80">Switch sky mood anytime</p>
+          </div>
+        </div>
+        <div class="flex items-center bg-night-950/60 p-1 rounded-xl border border-white/10">
+          <button id="pillSunsetBtn" onclick="setSkyMood(true)" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-300 transition">
+            🌅 Sunset
+          </button>
+          <button id="pillMoonBtn" onclick="setSkyMood(false)" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-amber-300 text-night-950 shadow transition">
+            🌙 Moonlit
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Love Note Card -->
+      <section class="glass-card-warm rounded-3xl p-5 relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-medium text-amber-200 mb-2">
+              Her Quiet Superpower ✨
+            </span>
+            <h2 class="font-serif text-xl leading-snug text-white font-semibold">
+              “Finding happiness in the tiniest things that others might not even notice.”
+            </h2>
+          </div>
+          <div class="text-3xl shrink-0 float-soft">🌷</div>
+        </div>
+        <p class="mt-3 text-xs leading-relaxed text-slate-200/90">
+          From golden sunsets and moonlit waves to random late-evening drives, meaningful songs, and the warmth of genuine hearts—this little corner of the internet is built to celebrate everything that makes you, <em>you</em>. 🤍
+        </p>
+      </section>
+
+      <!-- Interactive Cards Grid: Tap any card to reveal a personal note -->
+      <div>
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-200/85">Tap a Card for a Little Note</h3>
+          <span class="text-[11px] text-slate-300/75" id="revealedCount">0 / 10 opened</span>
+        </div>
+
+        <div id="vibeCardsGrid" class="grid grid-cols-2 gap-3">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </div>
+
+      <!-- Bottom Sweet Reminder -->
+      <div class="glass-card rounded-2xl p-4 text-center">
+        <p class="font-serif italic text-sm text-amber-100">
+          “Even on ordinary days, your eye for small magic turns moments into keepsakes.”
+        </p>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         TAB 2: MOMENTS (Camera & Polaroid Keepsake Gallery)
+         ========================================================= -->
+    <main id="tab-moments" class="tab-panel relative z-10 flex-1 flex-col overflow-y-auto scroll-area px-5 pb-24 pt-2 space-y-4">
+
+      <!-- Camera / Upload Capture Card -->
+      <section class="glass-card-warm rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif text-base font-semibold text-white">Capture a Tiny Moment 📸</h2>
+            <p class="text-[11px] text-slate-300">Snap a sunset, a flower, or upload from your gallery</p>
+          </div>
+          <button id="toggleCameraBtn" onclick="toggleCameraStream()" class="px-3 py-1.5 rounded-full bg-amber-300 text-night-950 font-bold text-xs shadow active:scale-95 transition">
+            Open Camera
+          </button>
+        </div>
+
+        <!-- Viewfinder / Preview Box -->
+        <div class="relative w-full aspect-[4/3] rounded-2xl bg-night-950/80 border border-white/15 overflow-hidden flex items-center justify-center">
+          <video id="cameraVideo" autoplay playsinline muted class="hidden w-full h-full object-cover"></video>
+          <img id="photoPreviewImg" alt="Captured preview" class="hidden w-full h-full object-cover" />
+
+          <!-- Initial Placeholder -->
+          <div id="cameraPlaceholder" class="text-center p-4 space-y-2.5">
+            <div class="text-3xl">🌷📷</div>
+            <p class="text-xs text-slate-300">Open live camera or pick a photo to turn it into a Polaroid keepsake</p>
+            <div class="flex items-center justify-center gap-2 pt-1">
+              <button onclick="startCamera()" class="px-3.5 py-2 rounded-xl bg-amber-300 text-night-950 font-bold text-xs shadow active:scale-95 transition">
+                Live Camera
+              </button>
+              <label class="px-3.5 py-2 rounded-xl bg-white/12 hover:bg-white/20 text-white font-semibold text-xs border border-white/15 cursor-pointer active:scale-95 transition">
+                Upload Photo
+                <input type="file" accept="image/*" onchange="handleFileUpload(event)" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Live Camera Shutter & Flip Overlay -->
+          <div id="cameraLiveControls" class="hidden absolute bottom-3 inset-x-0 flex items-center justify-center gap-4">
+            <button onclick="switchCameraFacing()" class="w-10 h-10 rounded-full bg-night-950/75 border border-white/20 text-white flex items-center justify-center text-sm active:scale-90 transition" title="Flip Camera">
+              🔄
+            </button>
+            <button onclick="snapPhoto()" class="w-14 h-14 rounded-full bg-white border-4 border-amber-300 shadow-lg active:scale-90 transition" title="Take Polaroid"></button>
+            <label class="w-10 h-10 rounded-full bg-night-950/75 border border-white/20 text-white flex items-center justify-center text-sm cursor-pointer active:scale-90 transition" title="Upload from Gallery">
+              🖼️
+              <input type="file" accept="image/*" onchange="handleFileUpload(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Caption & Save Editor (Appears after capture/upload) -->
+        <div id="polaroidEditor" class="hidden space-y-2.5 pt-1">
+          <div class="flex items-center justify-between text-[11px] text-amber-200/90 px-1">
+            <span>Polaroid Date Stamp:</span>
+            <span id="previewDateStamp" class="font-medium"></span>
+          </div>
+          <input id="momentCaptionInput" type="text" maxlength="75" placeholder="Write a sweet caption for this moment... 🤍" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-300" />
+          <div class="flex items-center gap-2">
+            <button onclick="resetCaptureStage()" class="px-3.5 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-slate-300 hover:bg-white/15 transition">
+              Retake
+            </button>
+            <button onclick="savePolaroidMemory()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-rose-300 text-night-950 font-bold text-xs shadow active:scale-98 transition">
+              Save Polaroid Keepsake 🌷
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved Polaroid Gallery -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-200/85">Her Keepsake Box</h3>
+          <span id="memoryCounter" class="text-[11px] text-slate-300/80">0 saved</span>
+        </div>
+        <div id="polaroidGallery" class="space-y-3">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         TAB 3: LONG DRIVE (Coastal Sunset Traffic Rider Game)
+         ========================================================= -->
+    <main id="tab-drive" class="tab-panel relative z-10 flex-1 flex-col overflow-hidden px-5 pb-20 pt-2 space-y-2.5">
+
+      <!-- HUD Score Bar -->
+      <div class="glass-card rounded-2xl px-3.5 py-2 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div>
+            <p class="text-[9px] uppercase tracking-wider text-slate-400">Distance</p>
+            <p id="gameScore" class="text-sm font-bold text-white">0</p>
+          </div>
+          <div class="h-6 w-px bg-white/10"></div>
+          <div>
+            <p class="text-[9px] uppercase tracking-wider text-slate-400">Tulips</p>
+            <p class="text-sm font-bold text-pink-300"><span id="gameTulips">0</span> 🌷</p>
+          </div>
+        </div>
+        <div class="text-right">
+          <p class="text-[9px] uppercase tracking-wider text-amber-200/80">Best Drive</p>
+          <p id="gameHighScore" class="text-sm font-bold text-amber-300">0</p>
+        </div>
+      </div>
+
+      <!-- Game Canvas Container -->
+      <div id="gameCanvasWrapper" class="relative flex-1 w-full rounded-3xl overflow-hidden border border-white/15 shadow-inner bg-night-950 touch-none select-none">
+        <canvas id="driveCanvas" class="block w-full h-full touch-none"></canvas>
+
+        <!-- Start / Pause / Game Over Overlay -->
+        <div id="gameOverlay" class="absolute inset-0 bg-night-950/75 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center space-y-3">
+          <div class="text-4xl float-soft">🏍️🌅</div>
+          <h2 id="gameOverlayTitle" class="font-serif text-xl font-semibold text-white">Coastal Traffic Rider</h2>
+          <p id="gameOverlaySub" class="text-xs leading-relaxed text-slate-300 max-w-[260px]">
+            Slide your finger left & right anywhere on the road to weave through traffic, make close passes for bonus points, and collect tulips 🌷!
+          </p>
+          <button id="startDriveBtn" onclick="startDriveGame()" class="px-6 py-3 rounded-full bg-gradient-to-r from-amber-300 to-rose-300 text-night-950 font-bold text-xs shadow-lg active:scale-95 transition">
+            Start Long Drive 🌅
+          </button>
+        </div>
+      </div>
+
+      <!-- Touch Throttle & Hint Controls Outside Canvas -->
+      <div class="flex items-center gap-2.5 shrink-0 pt-0.5">
+        <div class="glass-card flex-1 py-2.5 px-3 rounded-2xl text-[11px] text-amber-100/90 flex items-center justify-center gap-1.5 select-none">
+          <span>👆</span>
+          <span>Slide thumb across road to steer</span>
+        </div>
+        <button id="btnBoost" type="button" class="glass-card-warm px-4 py-2.5 rounded-2xl text-amber-200 font-bold text-xs active:bg-amber-300/30 active:scale-95 transition select-none shrink-0">
+          🔥 Throttle
+        </button>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         TAB 4: LITTLE JAR (Jar of Tiny Joys & Unexpected Surprises)
+         ========================================================= -->
+    <main id="tab-jar" class="tab-panel relative z-10 flex-1 flex-col overflow-y-auto scroll-area px-5 pb-24 pt-2 space-y-4">
+
+      <section class="glass-card-warm rounded-3xl p-5 text-center space-y-3">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold uppercase tracking-wider text-amber-200">
+          Tap the Jar for a Surprise ✨
+        </span>
+
+        <!-- Interactive Glowing Glass Jar SVG -->
+        <div class="flex justify-center py-1">
+          <button onclick="pullFromJar()" class="focus:outline-none group" title="Tap to pull a little note">
+            <svg id="jarSvg" width="128" height="148" viewBox="0 0 128 148" fill="none" class="drop-shadow-[0_12px_24px_rgba(255,190,118,0.28)] transition-transform">
+              <!-- Cork / Gold Lid -->
+              <rect x="38" y="8" width="52" height="12" rx="4" fill="#d4a373"/>
+              <rect x="34" y="18" width="60" height="8" rx="4" fill="#faedcd"/>
+              <!-- Glass Jar Body -->
+              <path d="M36 26H92L104 44V126C104 134.837 96.8366 142 88 142H40C31.1634 142 24 134.837 24 126V44L36 26Z" fill="url(#jarGlass)" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+              <!-- Floating Origami Stars & Tulips Inside -->
+              <text x="42" y="118" font-size="18">🌷</text>
+              <text x="68" y="124" font-size="16">✨</text>
+              <text x="54" y="96" font-size="18">🤍</text>
+              <text x="38" y="78" font-size="15">🌙</text>
+              <text x="72" y="82" font-size="17">🌷</text>
+              <text x="56" y="60" font-size="14">⭐</text>
+              <defs>
+                <linearGradient id="jarGlass" x1="64" y1="26" x2="64" y2="142" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="rgba(255,255,255,0.24)"/>
+                  <stop offset="1" stop-color="rgba(255,179,107,0.14)"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Revealed Note Card -->
+        <div class="rounded-2xl bg-night-950/60 border border-amber-200/25 p-4 space-y-1.5 min-h-[104px] flex flex-col justify-center">
+          <p id="jarNoteCategory" class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Little Surprise Inside</p>
+          <p id="jarNoteText" class="font-serif text-sm leading-relaxed text-white">
+            “Tap the glowing jar above whenever you want a sweet reminder, a tiny joy prompt, or a mini date idea.” 🤍
+          </p>
+        </div>
+
+        <button onclick="pullFromJar()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-rose-300 text-night-950 font-bold text-xs shadow active:scale-98 transition">
+          Pull Another Note ✨
+        </button>
+      </section>
+
+      <!-- Add Her Own Happy Moment to the Jar -->
+      <section class="glass-card rounded-3xl p-4 space-y-2.5">
+        <h3 class="font-serif text-sm font-semibold text-white">Drop a Tiny Happy Moment Inside 🫙</h3>
+        <p class="text-[11px] text-slate-300">Save a small thing that made you smile so you can rediscover it later.</p>
+        <div class="flex gap-2">
+          <input id="customJarInput" type="text" maxlength="120" placeholder="e.g., Saw a pink sunset cloud today..." class="flex-1 px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-300" />
+          <button onclick="addCustomJarNote()" class="px-4 py-2 rounded-xl bg-amber-300 text-night-950 font-bold text-xs shrink-0 active:scale-95 transition">
+            Add 🤍
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         TAB 5: VIBES & TUNES (Spotify Playlist, Songs/Moments Log, Beach & Tulips)
+         ========================================================= -->
+    <main id="tab-vibes" class="tab-panel relative z-10 flex-1 flex-col overflow-y-auto scroll-area px-5 pb-24 pt-2 space-y-4">
+
+      <!-- Curated Spotify Playlist Experience -->
+      <section class="glass-card-warm rounded-3xl p-4 space-y-3 border border-emerald-400/25">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-[#1DB954]/20 border border-[#1DB954]/40 flex items-center justify-center text-xl shrink-0">
+              🎧
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] uppercase tracking-wider font-bold text-[#1ed760]">Spotify Vibe Mix</span>
+                <span>🌷</span>
+              </div>
+              <h2 class="font-serif text-base font-semibold text-white">Sunsets, Tulips & Long Drives</h2>
+              <p class="text-[11px] text-slate-300">Soulful acoustic, Samar Jafri & late-night beach tracks</p>
+            </div>
+          </div>
+          <a href="https://open.spotify.com/search/Samar%20Jafri%20Guzaarishein" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#1DB954] text-night-950 font-bold text-[11px] shrink-0 shadow active:scale-95 transition">
+            Spotify ↗
+          </a>
+        </div>
+
+        <!-- Mini Web Audio Melody Preview Player Status -->
+        <div id="previewPlayerBar" class="hidden rounded-2xl bg-night-950/70 border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex items-end gap-0.5 h-4 shrink-0">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+            <div class="min-w-0">
+              <p id="nowPlayingTitle" class="text-xs font-semibold text-amber-200 truncate">Guzaarishein — Acoustic Preview</p>
+              <p class="text-[10px] text-slate-400 truncate">Soft synth melody • Tap Spotify to hear full song</p>
+            </div>
+          </div>
+          <button onclick="stopMelodyPreview()" class="px-2.5 py-1 rounded-lg bg-white/10 text-[11px] text-rose-200 font-semibold shrink-0">
+            Stop
+          </button>
+        </div>
+
+        <!-- Playlist Tracks -->
+        <div id="songsList" class="space-y-2">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </section>
+
+      <!-- Meaningful Songs & Moments Log -->
+      <section class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-serif text-base font-semibold text-white">Meaningful Songs & Moments Log ✍️</h3>
+            <p class="text-[11px] text-slate-300">Jot down lyrics, song titles, or tiny smiles from today</p>
+          </div>
+          <span id="journalCountBadge" class="px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-amber-200">0 entries</span>
+        </div>
+
+        <!-- Mood Tag Selector Pills -->
+        <div id="journalMoodPills" class="flex flex-wrap gap-1.5">
+          <!-- Populated cleanly via JS -->
+        </div>
+
+        <!-- Song / Lyric / Moment Inputs -->
+        <div class="space-y-2">
+          <input id="journalSongInput" type="text" maxlength="60" placeholder="Song title or small moment (optional) e.g. Ho Tum — Samar Jafri" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-300" />
+          <textarea id="journalNoteInput" rows="2" maxlength="240" placeholder="Write a meaningful lyric or something small that made you smile today... 🤍" class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-amber-300 resize-none"></textarea>
+          <button onclick="saveJournalEntry()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-300 via-rose-300 to-pink-300 text-night-950 font-bold text-xs shadow-md active:scale-98 transition">
+            Save to Moments & Lyrics Log 🌷
+          </button>
+        </div>
+
+        <!-- Saved Journal Entries List -->
+        <div id="journalEntriesList" class="space-y-2.5 pt-1 max-h-64 overflow-y-auto scroll-area">
+          <!-- Populated cleanly via JS -->
+        </div>
+      </section>
+
+      <!-- Offline Web Audio Beach Waves & Soft Chimes Synthesizer -->
+      <section class="glass-card-warm rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-300/20 flex items-center justify-center text-xl">🌊</div>
+            <div>
+              <h2 class="font-serif text-base font-semibold text-white">Peaceful Beach & Moon Chimes</h2>
+              <p class="text-[11px] text-slate-300">Gentle ocean waves synthesized live for a calm mind</p>
+            </div>
+          </div>
+          <button id="waveToggleBtn" onclick="toggleBeachAudio()" class="px-3.5 py-2 rounded-full bg-amber-300 text-night-950 font-bold text-xs shadow active:scale-95 transition">
+            Play Waves
+          </button>
+        </div>
+
+        <div class="flex items-center gap-3 pt-1">
+          <span class="text-xs text-slate-300">🔈</span>
+          <input id="waveVolumeSlider" type="range" min="0" max="1" step="0.02" value="0.45" oninput="updateWaveVolume(this.value)" class="flex-1" />
+          <span class="text-xs text-slate-300">🔊</span>
+        </div>
+      </section>
+
+      <!-- Interactive Moonlight Tulip Garden -->
+      <section class="glass-card rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-serif text-base font-semibold text-white">Moonlit Tulip Garden 🌷</h3>
+            <p class="text-[11px] text-slate-300">Tap anywhere in the meadow below to bloom tulips</p>
+          </div>
+          <button onclick="clearTulipGarden()" class="text-[11px] text-rose-300 underline">Clear</button>
+        </div>
+
+        <div id="tulipGardenCanvas" onclick="plantTulipAt(event)" class="relative w-full h-36 rounded-2xl bg-gradient-to-b from-night-900/80 via-[#1b2d3a] to-[#163832] border border-white/10 overflow-hidden cursor-pointer select-none">
+          <!-- Gentle Hill Silhouette -->
+          <div class="absolute bottom-0 inset-x-0 h-8 bg-[#0f2924] rounded-t-[100%]"></div>
+          <p id="gardenHintText" class="absolute inset-0 flex items-center justify-center text-xs text-amber-100/60 pointer-events-none">
+            Tap anywhere here to plant a swaying tulip ✨
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         BOTTOM NAVIGATION BAR (Mobile App Experience)
+         ========================================================= -->
+    <nav class="relative z-20 shrink-0 px-2 py-2 bg-night-950/85 backdrop-blur-xl border-t border-white/10">
+      <div class="grid grid-cols-5 gap-1">
+        <button onclick="switchTab('vibe')" data-tab="vibe" class="nav-btn active flex flex-col items-center justify-center py-1.5 rounded-2xl text-amber-200 bg-white/10 transition">
+          <span class="text-lg leading-none mb-1">🌙</span>
+          <span class="text-[10px] font-semibold">Her Vibe</span>
+        </button>
+
+        <button onclick="switchTab('moments')" data-tab="moments" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+          <span class="text-lg leading-none mb-1">📸</span>
+          <span class="text-[10px] font-medium">Moments</span>
+        </button>
+
+        <button onclick="switchTab('drive')" data-tab="drive" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+          <span class="text-lg leading-none mb-1">🚗</span>
+          <span class="text-[10px] font-medium">Long Drive</span>
+        </button>
+
+        <button onclick="switchTab('jar')" data-tab="jar" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+          <span class="text-lg leading-none mb-1">🫙</span>
+          <span class="text-[10px] font-medium">Little Jar</span>
+        </button>
+
+        <button onclick="switchTab('vibes')" data-tab="vibes" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+          <span class="text-lg leading-none mb-1">🎶</span>
+          <span class="text-[10px] font-medium">Tunes & Log</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. AMBIENT SKY, GOLDEN SUNSET / MOONLIT MODE & TOAST HELPERS
+       ========================================================================== */
+    let isSunsetMode = false;
+
+    function initAmbientSky() {
+      const container = document.getElementById('ambientSky');
+      if (!container) return;
+      container.innerHTML = '';
+
+      // Create twinkling stars
+      for (let i = 0; i < 34; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = (Math.random() * 2.2 + 1).toFixed(1) + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.left = (Math.random() * 100).toFixed(1) + '%';
+        star.style.top = (Math.random() * 62).toFixed(1) + '%';
+        star.style.setProperty('--dur', (Math.random() * 3 + 2.5).toFixed(1) + 's');
+        star.style.setProperty('--delay', (Math.random() * 4).toFixed(1) + 's');
+        container.appendChild(star);
+      }
+
+      // Create drifting tulip petals
+      for (let i = 0; i < 8; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal text-xs opacity-60';
+        petal.textContent = i % 2 === 0 ? '🌸' : '🌷';
+        petal.style.left = (Math.random() * 94 + 3).toFixed(1) + '%';
+        petal.style.setProperty('--fall-dur', (Math.random() * 7 + 11).toFixed(1) + 's');
+        petal.style.setProperty('--fall-delay', (Math.random() * 9).toFixed(1) + 's');
+        container.appendChild(petal);
+      }
+    }
+
+    function setSkyMood(sunset) {
+      isSunsetMode = Boolean(sunset);
+      localStorage.setItem('preferredSkyMood', isSunsetMode ? 'sunset' : 'moonlit');
+
+      const shell = document.getElementById('appShell');
+      const orb = document.getElementById('moonOrb');
+      const toggleIcon = document.getElementById('skyToggleIcon');
+      const toggleLabel = document.getElementById('skyToggleLabel');
+      const bannerIcon = document.getElementById('moodBannerIcon');
+      const bannerTitle = document.getElementById('moodBannerTitle');
+      const pillSunset = document.getElementById('pillSunsetBtn');
+      const pillMoon = document.getElementById('pillMoonBtn');
+
+      if (isSunsetMode) {
+        if (shell) shell.classList.add('sunset-mode');
+        if (orb) orb.classList.add('sun-orb');
+        if (toggleIcon) toggleIcon.textContent = '🌅';
+        if (toggleLabel) toggleLabel.textContent = 'Golden Sunset';
+        if (bannerIcon) bannerIcon.textContent = '🌅';
+        if (bannerTitle) bannerTitle.textContent = 'Golden Hour Sunset & Warm Waves';
+        if (pillSunset) pillSunset.className = 'px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-amber-300 text-night-950 shadow transition';
+        if (pillMoon) pillMoon.className = 'px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-300 transition';
+      } else {
+        if (shell) shell.classList.remove('sunset-mode');
+        if (orb) orb.classList.remove('sun-orb');
+        if (toggleIcon) toggleIcon.textContent = '🌙';
+        if (toggleLabel) toggleLabel.textContent = 'Moonlit Night';
+        if (bannerIcon) bannerIcon.textContent = '🌙';
+        if (bannerTitle) bannerTitle.textContent = 'Moonlit Night & Silver Tide';
+        if (pillMoon) pillMoon.className = 'px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-amber-300 text-night-950 shadow transition';
+        if (pillSunset) pillSunset.className = 'px-2.5 py-1 rounded-lg text-[10px] font-semibold text-slate-300 transition';
+      }
+
+      if (typeof drawDriveScene === 'function' && driveGame && driveGame.ctx) {
+        drawDriveScene();
+      }
+    }
+
+    function toggleSkyMood() {
+      setSkyMood(!isSunsetMode);
+      showToast(
+        isSunsetMode ? 'Switched to Golden Sunset mode 🌅' : 'Switched to Moonlit Night mode 🌙',
+        isSunsetMode ? '🌅' : '🌙'
+      );
+    }
+
+    let toastTimer = null;
+    function showToast(message, icon = '✨') {
+      const box = document.getElementById('toastBox');
+      const textEl = document.getElementById('toastText');
+      const iconEl = document.getElementById('toastIcon');
+      if (!box || !textEl || !iconEl) return;
+
+      textEl.textContent = message;
+      iconEl.textContent = icon;
+      box.classList.remove('opacity-0', '-translate-y-2');
+      box.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-2');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatCuteDate(dateObj = new Date()) {
+      return dateObj.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    /* ==========================================================================
+       2. BOTTOM TAB NAVIGATION
+       ========================================================================== */
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.remove('active');
+      });
+      const targetPanel = document.getElementById('tab-' + tabName);
+      if (targetPanel) targetPanel.classList.add('active');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-tab') === tabName;
+        if (isCurrent) {
+          btn.classList.add('active', 'text-amber-200', 'bg-white/10');
+          btn.classList.remove('text-slate-400');
+        } else {
+          btn.classList.remove('active', 'text-amber-200', 'bg-white/10');
+          btn.classList.add('text-slate-400');
+        }
+      });
+
+      if (tabName === 'drive') {
+        setTimeout(() => {
+          if (typeof resizeDriveCanvas === 'function') resizeDriveCanvas();
+        }, 40);
+      }
+    }
+
+    /* ==========================================================================
+       3. TAB 1: HER VIBE (INTERACTIVE CELEBRATION CARDS)
+       ========================================================================== */
+    const HER_FAVORITE_VIBES = [
+      {
+        emoji: '🌅',
+        title: 'Golden Sunsets',
+        tag: 'Sky Magic',
+        note: 'The way you pause just to watch the sky melt into amber and rose—always noticing beauty right before dusk.'
+      },
+      {
+        emoji: '🌙',
+        title: 'Moonlit Nights',
+        tag: 'Quiet Peace',
+        note: 'Calm silver moonlight, cool night air, and that peaceful silence where the whole world slows down.'
+      },
+      {
+        emoji: '🌷',
+        title: 'Fresh Tulips',
+        tag: 'Soft & Pretty',
+        note: 'Simple, graceful, and effortlessly lovely—just like your favourite tulips blooming in soft pastel light.'
+      },
+      {
+        emoji: '🚗',
+        title: 'Random Long Drives',
+        tag: 'No Destination',
+        note: 'Windows slightly down, favourite songs playing softly, and nowhere to rush—just good company and open roads.'
+      },
+      {
+        emoji: '🏖️',
+        title: 'Peaceful Beaches',
+        tag: 'Ocean Breeze',
+        note: 'Listening to gentle waves roll onto the sand until every worry fades into a calm, peaceful mind.'
+      },
+      {
+        emoji: '🧸',
+        title: 'Cute Little Things',
+        tag: 'Tiny Details',
+        note: 'A tiny keychain, a handwritten note, or a warm mug—you treasure the small sweet details others walk past.'
+      },
+      {
+        emoji: '🎶',
+        title: 'Meaningful Songs',
+        tag: 'Soulful Lyrics',
+        note: 'Melodies with real emotion and lyrics that feel like someone quietly understood your heart.'
+      },
+      {
+        emoji: '🎁',
+        title: 'Little Surprises',
+        tag: 'Unexpected Joy',
+        note: 'Thoughtful little moments out of nowhere—because the best surprises come from genuine care.'
+      },
+      {
+        emoji: '💬',
+        title: 'Deep Conversations',
+        tag: 'Genuine Souls',
+        note: 'Honest talks that go beyond small talk, surrounded by genuine people and warm family laughter.'
+      },
+      {
+        emoji: '🤍',
+        title: 'Her Superpower',
+        tag: 'Joy in Tiny Things',
+        note: 'Finding pure happiness in the tiniest everyday moments—that rare warmth is what makes you unforgettable.'
+      }
+    ];
+
+    const openedVibeCards = new Set();
+
+    function renderVibeCards() {
+      const grid = document.getElementById('vibeCardsGrid');
+      const countEl = document.getElementById('revealedCount');
+      if (!grid) return;
+
+      grid.innerHTML = '';
+      HER_FAVORITE_VIBES.forEach((item, idx) => {
+        const isOpened = openedVibeCards.has(idx);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => {
+          if (openedVibeCards.has(idx)) {
+            openedVibeCards.delete(idx);
+          } else {
+            openedVibeCards.add(idx);
+          }
+          renderVibeCards();
+        };
+
+        card.className = `text-left rounded-2xl p-3.5 transition-all duration-200 border flex flex-col justify-between min-h-[118px] active:scale-95 ${
+          isOpened
+            ? 'glass-card-warm border-amber-200/40'
+            : 'glass-card border-white/15 hover:bg-white/12'
+        }`;
+
+        if (isOpened) {
+          card.innerHTML = `
+            <div class="flex items-center justify-between w-full mb-1">
+              <span class="text-base">${item.emoji}</span>
+              <span class="text-[9px] uppercase tracking-wider text-amber-200 font-semibold">${item.title}</span>
+            </div>
+            <p class="text-[11px] leading-relaxed text-white/95">${item.note}</p>
+          `;
+        } else {
+          card.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-2xl">${item.emoji}</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/10 text-[9px] text-amber-200/90 font-medium">${item.tag}</span>
+            </div>
+            <div class="pt-2">
+              <h4 class="font-serif text-sm font-semibold text-white">${item.title}</h4>
+              <p class="text-[10px] text-slate-300/75 mt-0.5">Tap to open note ✨</p>
+            </div>
+          `;
+        }
+
+        grid.appendChild(card);
+      });
+
+      if (countEl) {
+        countEl.textContent = `${openedVibeCards.size} / ${HER_FAVORITE_VIBES.length} opened`;
+      }
+    }
+
+    /* ==========================================================================
+       4. TAB 2: MOMENTS (CAMERA, POLAROID EDITOR & INDEXEDDB KEEPSAKE GALLERY)
+       ========================================================= */
+    let cameraStream = null;
+    let currentFacingMode = 'environment';
+    let pendingPhotoDataUrl = null;
+    const DB_NAME = 'MoonlitTulipsMomentsDB';
+    const STORE_NAME = 'polaroids';
+
+    function openMomentsDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: 'id' });
+          }
+        };
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    }
+
+    async function toggleCameraStream() {
+      if (cameraStream) {
+        stopCamera();
+      } else {
+        await startCamera();
+      }
+    }
+
+    async function startCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Camera unavailable here—use Upload Photo instead 🖼️', '📷');
+        return;
+      }
+
+      try {
+        stopCamera();
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: currentFacingMode },
+          audio: false
+        });
+
+        const video = document.getElementById('cameraVideo');
+        const placeholder = document.getElementById('cameraPlaceholder');
+        const previewImg = document.getElementById('photoPreviewImg');
+        const liveControls = document.getElementById('cameraLiveControls');
+        const editor = document.getElementById('polaroidEditor');
+        const toggleBtn = document.getElementById('toggleCameraBtn');
+
+        video.srcObject = cameraStream;
+        video.classList.remove('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+        if (previewImg) previewImg.classList.add('hidden');
+        if (liveControls) liveControls.classList.remove('hidden');
+        if (editor) editor.classList.add('hidden');
+        if (toggleBtn) toggleBtn.textContent = 'Close Camera';
+      } catch (err) {
+        showToast('Please allow camera permission or upload a photo 🖼️', '📷');
+      }
+    }
+
+    function stopCamera() {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(t => t.stop());
+        cameraStream = null;
+      }
+      const video = document.getElementById('cameraVideo');
+      const liveControls = document.getElementById('cameraLiveControls');
+      const toggleBtn = document.getElementById('toggleCameraBtn');
+      if (video) {
+        video.srcObject = null;
+        video.classList.add('hidden');
+      }
+      if (liveControls) liveControls.classList.add('hidden');
+      if (toggleBtn) toggleBtn.textContent = 'Open Camera';
+    }
+
+    async function switchCameraFacing() {
+      currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+      await startCamera();
+    }
+
+    function snapPhoto() {
+      const video = document.getElementById('cameraVideo');
+      if (!video || !video.videoWidth) return;
+
+      const canvas = document.createElement('canvas');
+      const maxDim = 960;
+      const scale = Math.min(1, maxDim / Math.max(video.videoWidth, video.videoHeight));
+      canvas.width = Math.round(video.videoWidth * scale);
+      canvas.height = Math.round(video.videoHeight * scale);
+
+      const ctx = canvas.getContext('2d');
+      if (currentFacingMode === 'user') {
+        ctx.translate(canvas.width, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.86);
+      stopCamera();
+      showCapturedPreview(dataUrl);
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 960;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          stopCamera();
+          showCapturedPreview(canvas.toDataURL('image/jpeg', 0.86));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function showCapturedPreview(dataUrl) {
+      pendingPhotoDataUrl = dataUrl;
+      const previewImg = document.getElementById('photoPreviewImg');
+      const placeholder = document.getElementById('cameraPlaceholder');
+      const editor = document.getElementById('polaroidEditor');
+      const dateStamp = document.getElementById('previewDateStamp');
+
+      if (previewImg) {
+        previewImg.src = dataUrl;
+        previewImg.classList.remove('hidden');
+      }
+      if (placeholder) placeholder.classList.add('hidden');
+      if (editor) editor.classList.remove('hidden');
+      if (dateStamp) dateStamp.textContent = formatCuteDate();
+    }
+
+    function resetCaptureStage() {
+      pendingPhotoDataUrl = null;
+      stopCamera();
+      const previewImg = document.getElementById('photoPreviewImg');
+      const placeholder = document.getElementById('cameraPlaceholder');
+      const editor = document.getElementById('polaroidEditor');
+      const captionInput = document.getElementById('momentCaptionInput');
+
+      if (previewImg) {
+        previewImg.src = '';
+        previewImg.classList.add('hidden');
+      }
+      if (placeholder) placeholder.classList.remove('hidden');
+      if (editor) editor.classList.add('hidden');
+      if (captionInput) captionInput.value = '';
+    }
+
+    async function savePolaroidMemory() {
+      if (!pendingPhotoDataUrl) return;
+      const captionInput = document.getElementById('momentCaptionInput');
+      const caption = (captionInput && captionInput.value.trim()) || 'A tiny moment worth keeping forever 🌷';
+
+      const memory = {
+        id: Date.now(),
+        image: pendingPhotoDataUrl,
+        caption,
+        dateStamp: formatCuteDate()
+      };
+
+      try {
+        const db = await openMomentsDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(memory);
+        await new Promise((res, rej) => {
+          tx.oncomplete = res;
+          tx.onerror = rej;
+        });
+        resetCaptureStage();
+        showToast('Polaroid saved to your Keepsake Box! 🌷', '📸');
+        loadPolaroidGallery();
+      } catch (err) {
+        showToast('Could not save photo—storage may be full', '⚠️');
+      }
+    }
+
+    async function deletePolaroidMemory(id) {
+      try {
+        const db = await openMomentsDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).delete(id);
+        await new Promise((res, rej) => {
+          tx.oncomplete = res;
+          tx.onerror = rej;
+        });
+        showToast('Removed Polaroid from keepsakes', '🗑️');
+        loadPolaroidGallery();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function sharePolaroidCard(id) {
+      try {
+        const db = await openMomentsDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(id);
+        const item = await new Promise((res, rej) => {
+          req.onsuccess = () => res(req.result);
+          req.onerror = rej;
+        });
+        if (!item) return;
+
+        const img = new Image();
+        img.onload = () => {
+          const pad = 28;
+          const bottomPad = 96;
+          const photoW = 540;
+          const photoH = Math.round((img.height / img.width) * photoW);
+          const canvas = document.createElement('canvas');
+          canvas.width = photoW + pad * 2;
+          canvas.height = photoH + pad + bottomPad;
+
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fffdf9';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, pad, pad, photoW, photoH);
+
+          ctx.fillStyle = '#23202a';
+          ctx.font = '600 21px Georgia, serif';
+          ctx.fillText(item.caption.slice(0, 44), pad, photoH + pad + 38);
+
+          ctx.fillStyle = '#8b7e89';
+          ctx.font = '500 15px sans-serif';
+          ctx.fillText(`${item.dateStamp}  •  Moonlit Tulips 🌷`, pad, photoH + pad + 68);
+
+          canvas.toBlob(async (blob) => {
+            if (!blob) return;
+            const file = new File([blob], `moment-${item.id}.png`, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                files: [file],
+                title: 'A Little Moment 🌷',
+                text: item.caption
+              });
+            } else {
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `polaroid-moment-${item.id}.png`;
+              a.click();
+              URL.revokeObjectURL(url);
+              showToast('Downloaded Polaroid PNG ready to share! 🌷', '📤');
+            }
+          }, 'image/png');
+        };
+        img.src = item.image;
+      } catch (err) {
+        showToast('Could not export Polaroid image', '⚠️');
+      }
+    }
+
+    async function loadPolaroidGallery() {
+      const gallery = document.getElementById('polaroidGallery');
+      const counter = document.getElementById('memoryCounter');
+      if (!gallery) return;
+
+      try {
+        const db = await openMomentsDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).getAll();
+        const items = await new Promise((res, rej) => {
+          req.onsuccess = () => res(req.result || []);
+          req.onerror = rej;
+        });
+
+        items.sort((a, b) => b.id - a.id);
+        if (counter) counter.textContent = `${items.length} saved`;
+
+        if (items.length === 0) {
+          gallery.innerHTML = `
+            <div class="glass-card rounded-2xl p-5 text-center space-y-1.5">
+              <div class="text-2xl">🌷📷</div>
+              <p class="text-xs font-medium text-white">Your Polaroid box is waiting for its first memory</p>
+              <p class="text-[11px] text-slate-300/80">Capture a sunset, a pretty flower, or any tiny moment above.</p>
+            </div>
+          `;
+          return;
+        }
+
+        gallery.innerHTML = '';
+        items.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'polaroid-paper rounded-2xl p-3 pb-3.5 space-y-2.5';
+          card.innerHTML = `
+            <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-slate-200">
+              <img src="${item.image}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover" />
+            </div>
+            <div class="px-1 space-y-1.5">
+              <p class="font-serif text-sm font-semibold text-slate-800 leading-snug">“${escapeHtml(item.caption)}”</p>
+              <div class="flex items-center justify-between pt-0.5">
+                <span class="text-[11px] font-medium text-slate-500">${escapeHtml(item.dateStamp)} • 🌷</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="sharePolaroidCard(${item.id})" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 font-semibold text-[11px] active:scale-95 transition">
+                    Share PNG 📤
+                  </button>
+                  <button onclick="deletePolaroidMemory(${item.id})" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 font-semibold text-[11px] active:scale-95 transition">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+          gallery.appendChild(card);
+        });
+      } catch (err) {
+        if (counter) counter.textContent = '0 saved';
+      }
+    }
+
+    /* ==========================================================================
+       5. TAB 3: LONG DRIVE (TRAFFIC RIDER TOUCH-SLIDE COASTAL GAME)
+       ========================================================================== */
+    const driveGame = {
+      canvas: null,
+      ctx: null,
+      width: 320,
+      height: 480,
+      running: false,
+      score: 0,
+      tulips: 0,
+      highScore: parseInt(localStorage.getItem('moonlitDriveHighScore') || '0', 10),
+      playerX: 0,
+      targetX: 0,
+      tiltAngle: 0,
+      isDragging: false,
+      dragOffsetX: 0,
+      speed: 5.5,
+      boostActive: false,
+      roadOffset: 0,
+      obstacles: [],
+      collectibles: [],
+      floatingPopups: [],
+      spawnTimer: 0,
+      lastFrameTime: 0,
+      keysPressed: { left: false, right: false }
+    };
+
+    function initDriveGame() {
+      driveGame.canvas = document.getElementById('driveCanvas');
+      driveGame.ctx = driveGame.canvas.getContext('2d');
+      document.getElementById('gameHighScore').textContent = driveGame.highScore;
+
+      resizeDriveCanvas();
+      window.addEventListener('resize', resizeDriveCanvas);
+
+      // Keyboard fallback controls for desktop testing
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') driveGame.keysPressed.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd') driveGame.keysPressed.right = true;
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') driveGame.boostActive = true;
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.key === 'ArrowLeft' || e.key === 'a') driveGame.keysPressed.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd') driveGame.keysPressed.right = false;
+        if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') driveGame.boostActive = false;
+      });
+
+      // Hold-to-Throttle Button
+      const btnBoost = document.getElementById('btnBoost');
+      btnBoost.addEventListener('touchstart', (e) => { e.preventDefault(); driveGame.boostActive = true; }, { passive: false });
+      btnBoost.addEventListener('touchend', () => { driveGame.boostActive = false; });
+      btnBoost.addEventListener('mousedown', () => { driveGame.boostActive = true; });
+      btnBoost.addEventListener('mouseup', () => { driveGame.boostActive = false; });
+      btnBoost.addEventListener('mouseleave', () => { driveGame.boostActive = false; });
+
+      // Traffic Rider-style Smooth Touch & Mouse Slide Steering
+      const getCanvasX = (clientX) => {
+        const rect = driveGame.canvas.getBoundingClientRect();
+        return clientX - rect.left;
+      };
+
+      const startSlide = (clientX) => {
+        if (!driveGame.running) return;
+        driveGame.isDragging = true;
+        driveGame.dragOffsetX = driveGame.playerX - getCanvasX(clientX);
+      };
+
+      const moveSlide = (clientX) => {
+        if (!driveGame.running || !driveGame.isDragging) return;
+        const { roadLeft, roadRight } = getRoadGeometry();
+        const minX = roadLeft + 22;
+        const maxX = roadRight - 22;
+        const rawX = getCanvasX(clientX) + driveGame.dragOffsetX;
+        driveGame.targetX = Math.max(minX, Math.min(maxX, rawX));
+      };
+
+      const endSlide = () => {
+        driveGame.isDragging = false;
+      };
+
+      driveGame.canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        if (e.touches.length > 0) startSlide(e.touches[0].clientX);
+      }, { passive: false });
+
+      driveGame.canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (e.touches.length > 0) moveSlide(e.touches[0].clientX);
+      }, { passive: false });
+
+      driveGame.canvas.addEventListener('touchend', endSlide);
+      driveGame.canvas.addEventListener('touchcancel', endSlide);
+
+      // Mouse drag support on desktop preview
+      driveGame.canvas.addEventListener('mousedown', (e) => startSlide(e.clientX));
+      window.addEventListener('mousemove', (e) => moveSlide(e.clientX));
+      window.addEventListener('mouseup', endSlide);
+
+      drawDriveScene();
+    }
+
+    function resizeDriveCanvas() {
+      const wrapper = document.getElementById('gameCanvasWrapper');
+      if (!wrapper || !driveGame.canvas) return;
+      const rect = wrapper.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        driveGame.width = rect.width;
+        driveGame.height = rect.height;
+        driveGame.canvas.width = rect.width;
+        driveGame.canvas.height = rect.height;
+        const centerX = getLaneCenterX(1);
+        if (!driveGame.running) {
+          driveGame.playerX = centerX;
+          driveGame.targetX = centerX;
+          drawDriveScene();
+        }
+      }
+    }
+
+    function getRoadGeometry() {
+      // Left 20% is serene coastal ocean; right 80% is scenic 3-lane coastal highway
+      const oceanWidth = driveGame.width * 0.20;
+      const roadLeft = oceanWidth + 10;
+      const roadRight = driveGame.width - 12;
+      const roadWidth = roadRight - roadLeft;
+      const laneWidth = roadWidth / 3;
+      return { oceanWidth, roadLeft, roadRight, roadWidth, laneWidth };
+    }
+
+    function getLaneCenterX(laneIndex) {
+      const { roadLeft, laneWidth } = getRoadGeometry();
+      return roadLeft + laneWidth * (laneIndex + 0.5);
+    }
+
+    function startDriveGame() {
+      resizeDriveCanvas();
+      if (document.getElementById('startDriveBtn').textContent !== 'Resume Drive 🌅') {
+        driveGame.score = 0;
+        driveGame.tulips = 0;
+        const startX = getLaneCenterX(1);
+        driveGame.playerX = startX;
+        driveGame.targetX = startX;
+        driveGame.tiltAngle = 0;
+        driveGame.speed = 5.5;
+        driveGame.obstacles = [];
+        driveGame.collectibles = [];
+        driveGame.floatingPopups = [];
+        driveGame.spawnTimer = 0;
+      }
+
+      driveGame.running = true;
+      driveGame.lastFrameTime = performance.now();
+      document.getElementById('gameOverlay').classList.add('hidden');
+      requestAnimationFrame(gameLoop);
+    }
+
+    function gameLoop(now) {
+      if (!driveGame.running) return;
+      const dt = Math.min((now - driveGame.lastFrameTime) / 16.67, 2.2);
+      driveGame.lastFrameTime = now;
+
+      updateDrivePhysics(dt);
+      drawDriveScene();
+
+      if (driveGame.running) {
+        requestAnimationFrame(gameLoop);
+      }
+    }
+
+    function addDrivePopup(x, y, text, color = '#ffe29a') {
+      driveGame.floatingPopups.push({ x, y, text, color, life: 1.0 });
+    }
+
+    function updateDrivePhysics(dt) {
+      const { roadLeft, roadRight } = getRoadGeometry();
+      const minX = roadLeft + 22;
+      const maxX = roadRight - 22;
+
+      // Keyboard steering support alongside touch-slide
+      if (driveGame.keysPressed.left) driveGame.targetX = Math.max(minX, driveGame.targetX - 6.5 * dt);
+      if (driveGame.keysPressed.right) driveGame.targetX = Math.min(maxX, driveGame.targetX + 6.5 * dt);
+
+      const activeSpeed = (driveGame.speed + (driveGame.boostActive ? 4.2 : 0)) * dt;
+      driveGame.roadOffset = (driveGame.roadOffset + activeSpeed * 1.55) % 48;
+
+      // Smooth Traffic-Rider-style steering glide + dynamic lean tilt
+      const dx = driveGame.targetX - driveGame.playerX;
+      driveGame.playerX += dx * Math.min(1, 0.34 * dt);
+      const desiredTilt = Math.max(-0.28, Math.min(0.28, dx * 0.014));
+      driveGame.tiltAngle += (desiredTilt - driveGame.tiltAngle) * 0.25 * dt;
+
+      // Gradually build highway speed & score (faster points when boosting)
+      driveGame.speed = Math.min(12.2, driveGame.speed + 0.002 * dt);
+      driveGame.score += activeSpeed * (driveGame.boostActive ? 0.28 : 0.18);
+      document.getElementById('gameScore').textContent = Math.floor(driveGame.score);
+      document.getElementById('gameTulips').textContent = driveGame.tulips;
+
+      // Spawn traffic vehicles & tulips/stars
+      driveGame.spawnTimer += activeSpeed;
+      if (driveGame.spawnTimer > 158) {
+        driveGame.spawnTimer = 0;
+        const lane = Math.floor(Math.random() * 3);
+        const carColors = ['#ff7e8b', '#90e0ef', '#ffd166', '#cdb4db', '#a8dadc'];
+        driveGame.obstacles.push({
+          lane,
+          y: -75,
+          speedOffset: Math.random() * 1.6 + 1.5,
+          color: carColors[Math.floor(Math.random() * carColors.length)],
+          nearMissed: false
+        });
+
+        // Occasionally spawn a second staggered vehicle at higher speeds
+        if (driveGame.speed > 7.8 && Math.random() > 0.58) {
+          const secondLane = (lane + (Math.random() > 0.5 ? 1 : 2)) % 3;
+          driveGame.obstacles.push({
+            lane: secondLane,
+            y: -175,
+            speedOffset: Math.random() * 1.4 + 1.4,
+            color: carColors[Math.floor(Math.random() * carColors.length)],
+            nearMissed: false
+          });
+        }
+
+        // Spawn collectible tulip or star in an open lane
+        const freeLanes = [0, 1, 2].filter(l => l !== lane);
+        const bonusLane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
+        driveGame.collectibles.push({
+          lane: bonusLane,
+          y: -115,
+          type: Math.random() > 0.32 ? 'tulip' : 'star'
+        });
+      }
+
+      const playerY = driveGame.height - 82;
+
+      // Update traffic vehicles, check collisions & Traffic Rider close-pass bonuses
+      for (let i = driveGame.obstacles.length - 1; i >= 0; i--) {
+        const obs = driveGame.obstacles[i];
+        obs.y += (activeSpeed - obs.speedOffset * dt * 0.45);
+
+        const obsX = getLaneCenterX(obs.lane);
+        const distX = Math.abs(obsX - driveGame.playerX);
+        const distY = Math.abs(obs.y - playerY);
+
+        // Collision hitbox
+        if (distX < 25 && distY < 46) {
+          handleDriveCrash();
+          return;
+        }
+
+        // Traffic Rider Near-Miss / Close Overtake Bonus!
+        if (!obs.nearMissed && obs.y > playerY + 12 && distX < 52) {
+          obs.nearMissed = true;
+          driveGame.score += 35;
+          addDrivePopup(driveGame.playerX, playerY - 36, 'Close Pass +35 ✨', '#ffd6b0');
+        }
+
+        if (obs.y > driveGame.height + 85) {
+          driveGame.obstacles.splice(i, 1);
+        }
+      }
+
+      // Update collectible tulips & stars
+      for (let i = driveGame.collectibles.length - 1; i >= 0; i--) {
+        const item = driveGame.collectibles[i];
+        item.y += activeSpeed;
+
+        const itemX = getLaneCenterX(item.lane);
+        if (Math.abs(itemX - driveGame.playerX) < 30 && Math.abs(item.y - playerY) < 44) {
+          driveGame.tulips += 1;
+          const pts = item.type === 'tulip' ? 25 : 40;
+          driveGame.score += pts;
+          addDrivePopup(itemX, item.y - 10, item.type === 'tulip' ? '+25 🌷' : '+40 ✨', '#ffafcc');
+          driveGame.collectibles.splice(i, 1);
+          continue;
+        }
+
+        if (item.y > driveGame.height + 50) {
+          driveGame.collectibles.splice(i, 1);
+        }
+      }
+
+      // Update floating score popups
+      for (let i = driveGame.floatingPopups.length - 1; i >= 0; i--) {
+        const p = driveGame.floatingPopups[i];
+        p.y -= 1.2 * dt;
+        p.life -= 0.025 * dt;
+        if (p.life <= 0) driveGame.floatingPopups.splice(i, 1);
+      }
+    }
+
+    function handleDriveCrash() {
+      driveGame.running = false;
+      driveGame.isDragging = false;
+      driveGame.boostActive = false;
+      const finalScore = Math.floor(driveGame.score);
+      if (finalScore > driveGame.highScore) {
+        driveGame.highScore = finalScore;
+        localStorage.setItem('moonlitDriveHighScore', String(finalScore));
+        document.getElementById('gameHighScore').textContent = finalScore;
+      }
+
+      document.getElementById('gameOverlayTitle').textContent = 'Pit Stop by the Beach 🌊';
+      document.getElementById('gameOverlaySub').textContent =
+        `You rode for ${finalScore} pts and collected ${driveGame.tulips} tulips 🌷! Slide to weave through traffic again?`;
+      document.getElementById('startDriveBtn').textContent = 'Ride Again 🌅';
+      document.getElementById('gameOverlay').classList.remove('hidden');
+    }
+
+    function drawDriveScene() {
+      const ctx = driveGame.ctx;
+      const w = driveGame.width;
+      const h = driveGame.height;
+      const { oceanWidth, roadLeft, roadRight, roadWidth, laneWidth } = getRoadGeometry();
+
+      // 1. Coastal Sunset / Moonlit Ocean Water on Left
+      const seaGrad = ctx.createLinearGradient(0, 0, 0, h);
+      if (isSunsetMode) {
+        seaGrad.addColorStop(0, '#3b2854');
+        seaGrad.addColorStop(0.5, '#9e4763');
+        seaGrad.addColorStop(1, '#f28c68');
+      } else {
+        seaGrad.addColorStop(0, '#182848');
+        seaGrad.addColorStop(0.55, '#3b3363');
+        seaGrad.addColorStop(1, '#7a4468');
+      }
+      ctx.fillStyle = seaGrad;
+      ctx.fillRect(0, 0, oceanWidth + 10, h);
+
+      // Shimmering Moon/Sunset Reflections on Waves
+      ctx.fillStyle = 'rgba(255, 226, 154, 0.25)';
+      for (let y = (driveGame.roadOffset % 36); y < h; y += 36) {
+        const waveW = 14 + Math.sin(y * 0.05) * 6;
+        ctx.fillRect(oceanWidth * 0.25, y, waveW, 3);
+      }
+
+      // Soft Sandy Shore Strip
+      ctx.fillStyle = '#d4a373';
+      ctx.fillRect(oceanWidth, 0, 10, h);
+
+      // 2. Asphalt Highway
+      ctx.fillStyle = '#1b2036';
+      ctx.fillRect(roadLeft, 0, roadWidth, h);
+
+      // Glowing Sunset Curb Lines
+      ctx.fillStyle = '#ffb36b';
+      ctx.fillRect(roadLeft, 0, 3, h);
+      ctx.fillRect(roadRight - 3, 0, 3, h);
+
+      // Dashed Lane Dividers
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 2.5;
+      ctx.setLineDash([22, 26]);
+      ctx.lineDashOffset = -driveGame.roadOffset;
+
+      for (let l = 1; l <= 2; l++) {
+        const lx = roadLeft + laneWidth * l;
+        ctx.beginPath();
+        ctx.moveTo(lx, 0);
+        ctx.lineTo(lx, h);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      // Speed Wind Streaks when Throttle Boost is active
+      if (driveGame.boostActive && driveGame.running) {
+        ctx.strokeStyle = 'rgba(255, 226, 154, 0.22)';
+        ctx.lineWidth = 1.5;
+        for (let s = 0; s < 5; s++) {
+          const sx = roadLeft + ((s * 67 + driveGame.roadOffset * 3) % roadWidth);
+          const sy = (driveGame.roadOffset * 6 + s * 95) % h;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(sx, sy + 38);
+          ctx.stroke();
+        }
+      }
+
+      // 3. Collectibles (Tulips & Sunset Stars)
+      ctx.font = '22px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      driveGame.collectibles.forEach(item => {
+        const cx = getLaneCenterX(item.lane);
+        ctx.fillText(item.type === 'tulip' ? '🌷' : '✨', cx, item.y);
+      });
+
+      // 4. Traffic Cars
+      driveGame.obstacles.forEach(obs => {
+        const cx = getLaneCenterX(obs.lane);
+        drawStylizedCar(ctx, cx, obs.y, obs.color);
+      });
+
+      // 5. Player Traffic-Rider Cruiser / Sport Bike with Lean Tilt & Headlight Beam
+      const playerY = h - 82;
+      ctx.save();
+      ctx.translate(driveGame.playerX, playerY);
+      ctx.rotate(driveGame.tiltAngle);
+
+      // Headlight beam cone
+      const beamGrad = ctx.createLinearGradient(0, -24, 0, -135);
+      beamGrad.addColorStop(0, driveGame.boostActive ? 'rgba(255, 226, 154, 0.48)' : 'rgba(255, 236, 179, 0.34)');
+      beamGrad.addColorStop(1, 'rgba(255, 236, 179, 0)');
+      ctx.fillStyle = beamGrad;
+      ctx.beginPath();
+      ctx.moveTo(-9, -24);
+      ctx.lineTo(-28, -135);
+      ctx.lineTo(28, -135);
+      ctx.lineTo(9, -24);
+      ctx.closePath();
+      ctx.fill();
+
+      drawPlayerRiderBike(ctx, driveGame.boostActive);
+      ctx.restore();
+
+      // 6. Floating Score Popups
+      driveGame.floatingPopups.forEach(p => {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      });
+    }
+
+    function drawPlayerRiderBike(ctx, boosting) {
+      // Soft shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+      ctx.beginPath();
+      ctx.roundRect(-10, -24, 22, 54, 10);
+      ctx.fill();
+
+      // Rear & Front Tires
+      ctx.fillStyle = '#0b0e17';
+      ctx.fillRect(-4, -28, 8, 12);
+      ctx.fillRect(-4, 16, 8, 13);
+
+      // Sleek Sunset-Gold & Rose Bike Body
+      ctx.fillStyle = '#ffd6b0';
+      ctx.beginPath();
+      ctx.roundRect(-9, -20, 18, 40, 8);
+      ctx.fill();
+
+      // Handlebars
+      ctx.strokeStyle = '#f8fafc';
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-14, -10);
+      ctx.lineTo(14, -10);
+      ctx.stroke();
+
+      // Rider Helmet & Jacket Accent
+      ctx.fillStyle = '#ff7e8b';
+      ctx.beginPath();
+      ctx.arc(0, 2, 7.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Visor
+      ctx.fillStyle = '#131b36';
+      ctx.beginPath();
+      ctx.arc(0, 0, 5.2, Math.PI, 0);
+      ctx.fill();
+
+      // Glowing Taillight / Boost Flame
+      ctx.fillStyle = boosting ? '#38bdf8' : '#ff4d6d';
+      ctx.beginPath();
+      ctx.arc(0, 27, boosting ? 5 : 3.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawStylizedCar(ctx, x, y, bodyColor) {
+      const w = 32;
+      const h = 56;
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Soft shadow
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+      ctx.beginPath();
+      ctx.roundRect(-w / 2 + 3, -h / 2 + 4, w, h, 9);
+      ctx.fill();
+
+      // Car body
+      ctx.fillStyle = bodyColor;
+      ctx.beginPath();
+      ctx.roundRect(-w / 2, -h / 2, w, h, 9);
+      ctx.fill();
+
+      // Windshield & Cabin
+      ctx.fillStyle = '#131b36';
+      ctx.beginPath();
+      ctx.roundRect(-w / 2 + 4, -h / 2 + 12, w - 8, h - 24, 5);
+      ctx.fill();
+
+      // Headlights
+      ctx.fillStyle = '#fff3b0';
+      ctx.fillRect(-w / 2 + 4, -h / 2 + 1, 7, 3);
+      ctx.fillRect(w / 2 - 11, -h / 2 + 1, 7, 3);
+
+      ctx.restore();
+    }
+
+    /* ==========================================================================
+       6. TAB 4: LITTLE JAR OF TINIES & UNEXPECTED SURPRISES
+       ========================================================================== */
+    const DEFAULT_JAR_NOTES = [
+      { category: 'Tiny Joy Prompt', text: '“Pause for 10 seconds and notice one small pretty thing around you right now—a shadow, a breeze, or a color.” ✨' },
+      { category: 'Mini Date Idea', text: '“Windows down, sunset playlist on, and an unplanned drive toward the beach with zero hurry.” 🚗🌅' },
+      { category: 'Sweet Reminder', text: '“The way you appreciate little everyday things makes life feel softer and brighter for everyone lucky enough to know you.” 🤍' },
+      { category: 'Moonlight Wish', text: '“Tonight, look at the moon and remember: you deserve a mind as peaceful as a calm ocean at midnight.” 🌙' },
+      { category: 'Little Surprise Idea', text: '“Treat yourself to your favourite warm drink or a fresh tulip—just because today exists.” 🌷' },
+      { category: 'Deep Conversation', text: '“What is one tiny childhood memory that still makes you smile whenever it crosses your mind?” 💬' },
+      { category: 'Comfort Song Moment', text: '“Put on your favourite meaningful song, close your eyes, and let the lyrics feel like a warm hug.” 🎶' },
+      { category: 'Genuine Heart', text: '“Never lose your softness in a noisy world—finding magic in small moments is your rarest gift.” 🕊️' }
+    ];
+
+    function getAllJarNotes() {
+      const savedCustom = JSON.parse(localStorage.getItem('customJarNotes') || '[]');
+      return [...DEFAULT_JAR_NOTES, ...savedCustom];
+    }
+
+    let lastJarIndex = -1;
+
+    function pullFromJar() {
+      const jarSvg = document.getElementById('jarSvg');
+      jarSvg.classList.remove('jar-wiggle');
+      void jarSvg.offsetWidth; // trigger reflow
+      jarSvg.classList.add('jar-wiggle');
+
+      const allNotes = getAllJarNotes();
+      let nextIdx = Math.floor(Math.random() * allNotes.length);
+      if (allNotes.length > 1 && nextIdx === lastJarIndex) {
+        nextIdx = (nextIdx + 1) % allNotes.length;
+      }
+      lastJarIndex = nextIdx;
+
+      const chosen = allNotes[nextIdx];
+      document.getElementById('jarNoteCategory').textContent = chosen.category;
+      document.getElementById('jarNoteText').textContent = chosen.text;
+    }
+
+    function addCustomJarNote() {
+      const input = document.getElementById('customJarInput');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const savedCustom = JSON.parse(localStorage.getItem('customJarNotes') || '[]');
+      savedCustom.push({
+        category: 'Your Happy Moment 🤍',
+        text: `“${val}”`
+      });
+      localStorage.setItem('customJarNotes', JSON.stringify(savedCustom));
+
+      input.value = '';
+      document.getElementById('jarNoteCategory').textContent = 'Added to Your Jar ✨';
+      document.getElementById('jarNoteText').textContent = `“${val}”`;
+      showToast('Dropped your happy thought into the jar! 🫙', '✨');
+    }
+
+    /* ==========================================================================
+       7. TAB 5: BEACH WAVES AUDIO SYNTHESIZER, TULIP GARDEN & MEANINGFUL SONGS
+       ========================================================================== */
+    let audioCtx = null;
+    let waveGainNode = null;
+    let wavePlaying = false;
+    let chimeInterval = null;
+
+    function toggleBeachAudio() {
+      const btn = document.getElementById('waveToggleBtn');
+      if (!wavePlaying) {
+        startBeachSoundscape();
+        wavePlaying = true;
+        btn.textContent = 'Pause Waves';
+        showToast('Peaceful beach waves playing 🌊', '🌊');
+      } else {
+        stopBeachSoundscape();
+        wavePlaying = false;
+        btn.textContent = 'Play Waves';
+      }
+    }
+
+    function startBeachSoundscape() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) {
+        audioCtx = new AudioContextClass();
+
+        // Create 4 seconds of warm brown/pink noise for realistic ocean surf
+        const bufferSize = audioCtx.sampleRate * 4;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (lastOut + 0.02 * white) / 1.02;
+          lastOut = data[i];
+          data[i] *= 2.8;
+        }
+
+        const noiseSource = audioCtx.createBufferSource();
+        noiseSource.buffer = buffer;
+        noiseSource.loop = true;
+
+        // Lowpass filter modulated slowly like rolling ocean waves
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 340;
+
+        const lfo = audioCtx.createOscillator();
+        lfo.frequency.value = 0.12; // ~8 second wave cycle
+        const lfoGain = audioCtx.createGain();
+        lfoGain.gain.value = 210;
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+
+        waveGainNode = audioCtx.createGain();
+        const sliderVal = parseFloat(document.getElementById('waveVolumeSlider').value || '0.45');
+        waveGainNode.gain.value = sliderVal * 0.45;
+
+        noiseSource.connect(filter);
+        filter.connect(waveGainNode);
+        waveGainNode.connect(audioCtx.destination);
+
+        noiseSource.start();
+        lfo.start();
+      }
+
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      // Gentle pentatonic moonlit wind chimes every few seconds
+      clearInterval(chimeInterval);
+      chimeInterval = setInterval(() => {
+        if (!wavePlaying || !audioCtx) return;
+        playSoftMoonChime();
+      }, 4200);
+    }
+
+    function playSoftMoonChime() {
+      const notes = [523.25, 587.33, 659.25, 783.99, 880.0]; // C5 major pentatonic
+      const freq = notes[Math.floor(Math.random() * notes.length)];
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+
+      const sliderVal = parseFloat(document.getElementById('waveVolumeSlider').value || '0.45');
+      const now = audioCtx.currentTime;
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.045 * sliderVal + 0.002, now + 0.15);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+      osc.connect(g);
+      g.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 2.5);
+    }
+
+    function stopBeachSoundscape() {
+      clearInterval(chimeInterval);
+      if (audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend();
+      }
+    }
+
+    function updateWaveVolume(val) {
+      if (waveGainNode && audioCtx) {
+        waveGainNode.gain.setTargetAtTime(parseFloat(val) * 0.45, audioCtx.currentTime, 0.1);
+      }
+    }
+
+    // Interactive Moonlight Tulip Garden
+    function plantTulipAt(event) {
+      const garden = document.getElementById('tulipGardenCanvas');
+      const hint = document.getElementById('gardenHintText');
+      if (hint) hint.style.display = 'none';
+
+      const rect = garden.getBoundingClientRect();
+      const x = Math.max(18, Math.min(rect.width - 18, event.clientX - rect.left));
+      const stemHeight = Math.floor(Math.random() * 34) + 46;
+      const petalPalettes = [
+        ['#ff8fab', '#fb6f92'],
+        ['#ffb3c6', '#ff758f'],
+        ['#ffd6b0', '#f4978e'],
+        ['#ffc8dd', '#ffafcc']
+      ];
+      const [c1, c2] = petalPalettes[Math.floor(Math.random() * petalPalettes.length)];
+
+      const tulipEl = document.createElement('div');
+      tulipEl.className = 'tulip-sway absolute bottom-3 pointer-events-none';
+      tulipEl.style.left = (x - 14) + 'px';
+      tulipEl.style.setProperty('--sway-dur', (Math.random() * 1.6 + 2.4).toFixed(1) + 's');
+
+      tulipEl.innerHTML = `
+        <svg width="28" height="${stemHeight + 24}" viewBox="0 0 28 ${stemHeight + 24}" fill="none">
+          <!-- Stem -->
+          <path d="M14 ${stemHeight + 24}V20" stroke="#52b788" stroke-width="2.4" stroke-linecap="round"/>
+          <!-- Leaves -->
+          <path d="M14 ${stemHeight + 8}C6 ${stemHeight + 2} 5 ${stemHeight - 10} 14 ${stemHeight - 4}" fill="#40916c"/>
+          <path d="M14 ${stemHeight + 2}C22 ${stemHeight - 4} 23 ${stemHeight - 16} 14 ${stemHeight - 10}" fill="#52b788"/>
+          <!-- Tulip Cup Blossom -->
+          <path d="M6 12C6 6 10 2 14 2C18 2 22 6 22 12C22 18 18 22 14 22C10 22 6 18 6 12Z" fill="${c1}"/>
+          <path d="M9 12C9 7 11.5 3 14 3C16.5 3 19 7 19 12C19 17 16.5 21 14 21C11.5 21 9 17 9 12Z" fill="${c2}"/>
+        </svg>
+      `;
+
+      garden.appendChild(tulipEl);
+    }
+
+    function clearTulipGarden() {
+      const garden = document.getElementById('tulipGardenCanvas');
+      garden.querySelectorAll('.tulip-sway').forEach(el => el.remove());
+      const hint = document.getElementById('gardenHintText');
+      if (hint) hint.style.display = 'flex';
+    }
+
+    /* ==========================================================================
+       8. CURATED SPOTIFY PLAYLIST & WEB AUDIO MELODY PREVIEWS
+       ========================================================================== */
+    const SPOTIFY_PLAYLIST_TRACKS = [
+      {
+        title: 'Guzaarishein',
+        artist: 'Samar Jafri',
+        mood: 'Soulful & Heartfelt 🤍',
+        duration: '3:42',
+        notes: [329.63, 392.00, 493.88, 440.00, 392.00, 329.63],
+        spotifyQuery: 'Guzaarishein Samar Jafri'
+      },
+      {
+        title: 'Main Rahoon',
+        artist: 'Samar Jafri',
+        mood: 'Moonlit Long Drive 🌙',
+        duration: '4:05',
+        notes: [293.66, 349.23, 440.00, 523.25, 440.00, 349.23],
+        spotifyQuery: 'Main Rahoon Samar Jafri'
+      },
+      {
+        title: 'Ho Tum',
+        artist: 'Samar Jafri',
+        mood: 'Soft Acoustic Warmth 🌷',
+        duration: '3:28',
+        notes: [261.63, 329.63, 392.00, 493.88, 392.00, 329.63],
+        spotifyQuery: 'Ho Tum Samar Jafri'
+      },
+      {
+        title: 'Golden Hour Sunset Breeze',
+        artist: 'Indie Acoustic & Ocean Horizon',
+        mood: 'Golden Sunset 🌅',
+        duration: '3:19',
+        notes: [349.23, 440.00, 523.25, 659.25, 523.25, 440.00],
+        spotifyQuery: 'golden hour acoustic sunset drive'
+      },
+      {
+        title: 'Midnight Waves & Quiet Talks',
+        artist: 'Peaceful Beach & Piano',
+        mood: 'Peaceful Mind 🏖️',
+        duration: '3:54',
+        notes: [261.63, 392.00, 440.00, 523.25, 493.88, 392.00],
+        spotifyQuery: 'peaceful late night acoustic love songs'
+      }
+    ];
+
+    let melodyInterval = null;
+    let activeTrackIdx = -1;
+
+    function renderSongsList() {
+      const list = document.getElementById('songsList');
+      list.innerHTML = '';
+
+      SPOTIFY_PLAYLIST_TRACKS.forEach((song, idx) => {
+        const spotifyUrl = `https://open.spotify.com/search/${encodeURIComponent(song.spotifyQuery)}`;
+        const isPlayingThis = activeTrackIdx === idx;
+        const row = document.createElement('div');
+        row.className = `rounded-2xl p-3 flex items-center justify-between gap-2.5 transition border ${
+          isPlayingThis ? 'bg-[#1DB954]/15 border-[#1DB954]/45' : 'bg-white/6 border-white/10 hover:bg-white/10'
+        }`;
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <button onclick="toggleTrackMelody(${idx})" class="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition active:scale-90 ${
+              isPlayingThis ? 'bg-[#1DB954] text-night-950 shadow-md' : 'bg-white/12 text-amber-200 hover:bg-white/20'
+            }" title="Play gentle acoustic melody preview">
+              ${isPlayingThis ? '⏸' : '▶'}
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <h4 class="font-serif text-sm font-semibold text-white truncate">${song.title}</h4>
+                <span class="text-[10px] text-slate-400 shrink-0">${song.duration}</span>
+              </div>
+              <p class="text-[11px] text-slate-300 truncate">${song.artist} • <span class="text-amber-200/90">${song.mood}</span></p>
+            </div>
+          </div>
+          <a href="${spotifyUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-full bg-[#1DB954]/20 hover:bg-[#1DB954]/30 border border-[#1DB954]/40 text-[10px] font-bold text-[#1ed760] shrink-0 transition">
+            Play ↗
+          </a>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function toggleTrackMelody(idx) {
+      if (activeTrackIdx === idx) {
+        stopMelodyPreview();
+        return;
+      }
+
+      stopMelodyPreview();
+      activeTrackIdx = idx;
+      const track = SPOTIFY_PLAYLIST_TRACKS[idx];
+
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      document.getElementById('previewPlayerBar').classList.remove('hidden');
+      document.getElementById('nowPlayingTitle').textContent = `${track.title} — ${track.artist}`;
+      renderSongsList();
+
+      let step = 0;
+      const playStep = () => {
+        if (activeTrackIdx !== idx || !audioCtx) return;
+        const freq = track.notes[step % track.notes.length];
+        step++;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.value = freq;
+
+        const now = audioCtx.currentTime;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      };
+
+      playStep();
+      melodyInterval = setInterval(playStep, 780);
+    }
+
+    function stopMelodyPreview() {
+      clearInterval(melodyInterval);
+      melodyInterval = null;
+      activeTrackIdx = -1;
+      const bar = document.getElementById('previewPlayerBar');
+      if (bar) bar.classList.add('hidden');
+      renderSongsList();
+    }
+
+    /* ==========================================================================
+       9. MEANINGFUL SONGS & MOMENTS LOG (PERSISTENT JOURNAL WITH MOOD TAGS)
+       ========================================================================== */
+    const JOURNAL_MOODS = [
+      { id: 'sunset', label: '🌅 Sunset Drive' },
+      { id: 'moon', label: '🌙 Moonlit Night' },
+      { id: 'smile', label: '🌷 Tiny Smile' },
+      { id: 'talk', label: '💬 Deep Talk' },
+      { id: 'beach', label: '🏖️ Beach Breeze' }
+    ];
+
+    let selectedJournalMood = JOURNAL_MOODS[2].label;
+
+    const DEFAULT_JOURNAL_ENTRIES = [
+      {
+        id: 1,
+        mood: '🌙 Moonlit Night',
+        song: 'Guzaarishein — Samar Jafri',
+        note: 'Listening to acoustic songs while watching the moonlight reflect quietly outside. Some lyrics feel like a peaceful hug.',
+        dateStamp: 'Keepsake Note ✨'
+      },
+      {
+        id: 2,
+        mood: '🌷 Tiny Smile',
+        song: 'Evening Walk & Warm Sky',
+        note: 'Noticed a soft pink-and-amber cloud right before dusk—the kind of tiny moment that makes an ordinary day feel special.',
+        dateStamp: 'Keepsake Note 🤍'
+      }
+    ];
+
+    function getStoredJournalEntries() {
+      const raw = localStorage.getItem('moonlitSongsMomentsLog');
+      if (!raw) {
+        localStorage.setItem('moonlitSongsMomentsLog', JSON.stringify(DEFAULT_JOURNAL_ENTRIES));
+        return [...DEFAULT_JOURNAL_ENTRIES];
+      }
+      try {
+        return JSON.parse(raw) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function renderJournalMoodPills() {
+      const container = document.getElementById('journalMoodPills');
+      if (!container) return;
+      container.innerHTML = '';
+
+      JOURNAL_MOODS.forEach(m => {
+        const isSelected = selectedJournalMood === m.label;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          selectedJournalMood = m.label;
+          renderJournalMoodPills();
+        };
+        btn.className = `px-2.5 py-1 rounded-full text-[10px] font-semibold transition border ${
+          isSelected
+            ? 'bg-amber-300 text-night-950 border-amber-200 shadow-sm'
+            : 'bg-white/8 text-slate-300 border-white/10 hover:bg-white/15'
+        }`;
+        btn.textContent = m.label;
+        container.appendChild(btn);
+      });
+    }
+
+    function saveJournalEntry() {
+      const songInput = document.getElementById('journalSongInput');
+      const noteInput = document.getElementById('journalNoteInput');
+      const song = songInput.value.trim();
+      const note = noteInput.value.trim();
+
+      if (!song && !note) {
+        showToast('Write a song title, lyric, or tiny smile first ✨', '✍️');
+        return;
+      }
+
+      const entries = getStoredJournalEntries();
+      entries.unshift({
+        id: Date.now(),
+        mood: selectedJournalMood,
+        song: song || 'A Little Moment Worth Remembering',
+        note: note || 'Saved this moment in my heart today. 🤍',
+        dateStamp: formatCuteDate()
+      });
+
+      localStorage.setItem('moonlitSongsMomentsLog', JSON.stringify(entries));
+      songInput.value = '';
+      noteInput.value = '';
+      showToast('Saved to your Songs & Moments Log 🌷', '🤍');
+      renderJournalEntries();
+    }
+
+    function deleteJournalEntry(id) {
+      const entries = getStoredJournalEntries().filter(item => item.id !== id);
+      localStorage.setItem('moonlitSongsMomentsLog', JSON.stringify(entries));
+      showToast('Log entry removed', '🗑️');
+      renderJournalEntries();
+    }
+
+    function renderJournalEntries() {
+      const list = document.getElementById('journalEntriesList');
+      const badge = document.getElementById('journalCountBadge');
+      if (!list) return;
+
+      const entries = getStoredJournalEntries();
+      if (badge) badge.textContent = `${entries.length} ${entries.length === 1 ? 'entry' : 'entries'}`;
+
+      if (entries.length === 0) {
+        list.innerHTML = `
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-4 text-center">
+            <p class="text-xs text-slate-300">No entries yet—jot down a song lyric or tiny smile above ✨</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = '';
+      entries.forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl bg-white/8 border border-white/12 p-3.5 space-y-1.5';
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2 py-0.5 rounded-full bg-amber-300/15 border border-amber-200/25 text-[10px] font-semibold text-amber-200">
+              ${escapeHtml(entry.mood)}
+            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] text-slate-400">${escapeHtml(entry.dateStamp)}</span>
+              <button onclick="deleteJournalEntry(${entry.id})" class="text-[11px] text-rose-300/80 hover:text-rose-200" title="Delete entry">✕</button>
+            </div>
+          </div>
+          <h4 class="font-serif text-sm font-semibold text-white">🎵 ${escapeHtml(entry.song)}</h4>
+          <p class="text-xs leading-relaxed text-slate-200/90">“${escapeHtml(entry.note)}”</p>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       10. INITIALIZE APP ON LOAD
+       ========================================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initAmbientSky();
+      const savedMood = localStorage.getItem('preferredSkyMood');
+      if (savedMood === 'sunset') {
+        setSkyMood(true);
+      }
+      renderVibeCards();
+      loadPolaroidGallery();
+      initDriveGame();
+      renderSongsList();
+      renderJournalMoodPills();
+      renderJournalEntries();
+    });
+  </script>
+</body>
+</html>
